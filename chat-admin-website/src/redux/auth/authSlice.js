@@ -1,104 +1,78 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import authApi from "../../api/auth/authApi";
-import axios from "axios";
+import { signup, login } from "../../api/auth/authApi";
 
-const API_BASE_URL = "https://digirush.chat/api";
-
-// LOGIN
+// ✅ LOGIN
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
-  async ({ email, password, expectedRole }, { rejectWithValue }) => {
+  async ({ email, password }, { rejectWithValue }) => {
     try {
-      const response = await authApi.login({ email, password });
-      const token = response.access_token || response.token || null;
-      const role = response.role || response.user?.role || "user";
+      const response = await login({ email, password });
 
-      if (
-        expectedRole &&
-        response.role &&
-        response.role !== expectedRole &&
-        !(expectedRole === "user" && response.role === "agent")
-      ) {
-        return rejectWithValue(`Please login as ${expectedRole}`);
+      if (!response.token) {
+        return rejectWithValue("Invalid login response: token missing");
       }
 
       const userData = {
-        token,
-        role,
-        id: response.user?.id || response.user?._id || null,
-        name: response.user?.name || "",
-        email: response.user?.email || email,
-        status: "active",
+        token: response.token,
+        email: response.email,
+        name: response.name,
+        role: response.role,
+        chatbot_id: response.chatbot_id,
       };
 
-      //  Auto-set active status for agents
-      if (role === "agent" && token && userData.id) {
-        await axios.post(
-          `${API_BASE_URL}/user/status`,
-          { user_id: userData.id, status: "active" },
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
-        console.log(" Agent activated on login");
-      }
-
       localStorage.setItem("user", JSON.stringify(userData));
+
       return userData;
     } catch (error) {
-      console.error("Login error:", error);
       return rejectWithValue(
-        error.response?.data?.message ||
-          error.message ||
-          "Login failed, please try again."
+        error.response?.data?.message || "Login failed. Try again."
       );
     }
   }
 );
 
-// REGISTER
+// ✅ SIGNUP
 export const registerUser = createAsyncThunk(
   "auth/registerUser",
-  async (userData, { rejectWithValue }) => {
+  async ({ name, email, password }, { rejectWithValue }) => {
     try {
-      const payload = { ...userData, status: userData.status || "active" };
-      const response = await authApi.register(payload);
-      return response;
+      const response = await signup({
+        name,
+        email,
+        password,
+        role: "admin",       // ✅ backend required
+        status: "inactive",  // ✅ backend required
+      });
+
+      return response; // message + chatbot_id
     } catch (error) {
       return rejectWithValue(
-        error.response?.data?.message || "Registration failed."
+        error.response?.data?.message || "Signup failed."
       );
     }
   }
 );
 
 const storedUser = localStorage.getItem("user");
-const initialState = {
-  user: storedUser ? JSON.parse(storedUser) : null,
-  status: "idle",
-  error: null,
-};
 
 const authSlice = createSlice({
   name: "auth",
-  initialState,
+  initialState: {
+    user: storedUser ? JSON.parse(storedUser) : null,
+    status: "idle",
+    error: null,
+  },
+
   reducers: {
     logout: (state) => {
-      if (state.user?.role === "agent" && state.user?.id && state.user?.token) {
-        axios
-          .post(
-            `${API_BASE_URL}/user/status`,
-            { user_id: state.user.id, status: "inactive" },
-            { headers: { Authorization: `Bearer ${state.user.token}` } }
-          )
-          .then(() => console.log(" Agent set inactive on logout"))
-          .catch((err) => console.error(" Failed to deactivate agent:", err));
-      }
-
       localStorage.removeItem("user");
       state.user = null;
     },
   },
+
   extraReducers: (builder) => {
     builder
+      // ✅ LOGIN
       .addCase(loginUser.pending, (state) => {
         state.status = "loading";
         state.error = null;
@@ -111,6 +85,8 @@ const authSlice = createSlice({
         state.status = "failed";
         state.error = action.payload;
       })
+
+      // ✅ REGISTER
       .addCase(registerUser.pending, (state) => {
         state.status = "loading";
         state.error = null;

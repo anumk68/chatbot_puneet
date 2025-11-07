@@ -2,23 +2,19 @@ import axios from "axios";
 
 const API_URL = "http://localhost:6001/api/auth";
 
-// ✅ LOGIN
-const login = async ({ email, password }) => {
-  const response = await axios.post(`${API_URL}/login`, {
-    email,
-    password,
-  });
-
-  return response.data; // { success, token, user }
+// ✅ SIGNUP
+export const signup = async (data) => {
+  const res = await axios.post(`${API_URL}/signup`, data);
+  return res.data;
 };
 
-// ✅ REGISTER
-const register = async (userData) => {
-  const response = await axios.post(`${API_URL}/register`, userData);
-  return response.data; // { success, message }
+// ✅ LOGIN
+export const login = async (data) => {
+  const res = await axios.post(`${API_URL}/login`, data);
+  return res.data;
 };
 
 export default {
+  signup,
   login,
-  register,
 };
