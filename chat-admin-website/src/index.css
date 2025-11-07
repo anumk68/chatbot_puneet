@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* src/styles/login-system.css */
+.login-system-container {
+  perspective: 1500px;
+  width: 100%;
+  max-width: 28rem;
+  height: 600px;
+  margin: 2rem auto;
+  scrollbar-width: none;
+}
+
+.flip-wrapper {
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.form-panel {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: max-content;
+  border-radius: 1rem;
+  top: 0;
+  left: 0;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+}
+
+/* Panel specific styles */
+.user-panel {
+  background: white;
+  transform: rotateY(0deg);
+}
+
+.admin-panel {
+  background: linear-gradient(to bottom right, #06b6d4, #0ea5e9);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.signup-panel {
+  background: white;
+  transform: rotateX(-180deg);
+}
+
+.forgot-panel {
+  background: white;
+  transform: rotateX(180deg);
+}
+
+/* Animation classes */
+.rotate-y {
+  transform: rotateY(180deg);
+}
+
+.rotate-x-up {
+  transform: rotateX(-180deg);
+}
+
+.rotate-x-down {
+  transform: rotateX(180deg);
+}
+
+/* Form elements */
+.login-input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 0.875rem;
+  color: #9ca3af;
+}
+
+.admin-panel .login-input-icon {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.login-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 3rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+}
+
+.login-input:focus {
+  outline: none;
+
+  border-color: #06b6d4;
+}
+
+.admin-panel .login-input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-btn-primary {
+  background-color: #06b6d4;
+  color: white;
+}
+
+.login-btn-primary:hover {
+  background-color: #0891b2;
+}
+
+.login-btn-white {
+  background-color: white;
+  color: #06b6d4;
+}
+
+.login-btn-white:hover {
+  background-color: #f9fafb;
+}
+
+.login-link {
+  color: #06b6d4;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-link:hover {
+  color: #0891b2;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo {
+  display: block;
+  margin: 0 auto 1.5rem;
+  height: 3.5rem;
+}
+.login-input-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.login-input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.login-input {
+  width: 100%;
+  padding: 10px 10px 10px 40px; /* space for icon */
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  background-color: #fff;
+  appearance: none; /* remove default select arrow styling */
+}
+
+/* Make select look like input */
+.login-input-group select.login-input {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='gray' height='12' viewBox='0 0 24 24' width='12' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+}
+
+/* Hide scrollbar but still allow scrolling */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
