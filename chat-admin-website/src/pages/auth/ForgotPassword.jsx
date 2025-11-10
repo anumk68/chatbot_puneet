@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+<<<<<<< HEAD
 import { forgotPasswordAPI } from "../../api/auth/authApi.js"; // Correct import
+=======
+import axios from "axios";
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
 const ForgotPassword = ({ activePanel, setActivePanel }) => {
   const [email, setEmail] = useState("");
@@ -9,6 +13,10 @@ const ForgotPassword = ({ activePanel, setActivePanel }) => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+<<<<<<< HEAD
+=======
+  // Step: Send reset link
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   const handleSendResetLink = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -16,11 +24,27 @@ const ForgotPassword = ({ activePanel, setActivePanel }) => {
     setError("");
 
     try {
+<<<<<<< HEAD
       const res = await forgotPasswordAPI(email); // Pass email directly
       if (res.success) {
         setMessage(res.message || "Password reset link sent to your email!");
       } else {
         setError(res.message || "Failed to send reset link.");
+=======
+      const res = await axios.post(
+        "https://digirush.chat/api/forgot-password",
+        {
+          email,
+        }
+      );
+
+      if (res.data.success) {
+        setMessage(
+          res.data.message || "Password reset link sent to your email!"
+        );
+      } else {
+        setError(res.data.message || "Failed to send reset link.");
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       }
     } catch (err) {
       setError(

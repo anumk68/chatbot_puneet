@@ -1,7 +1,11 @@
 // lib/db.js
 import mysql from "mysql2/promise";
 
+<<<<<<< HEAD
 export let db = null; //  named export
+=======
+export let db = null; // ✅ named export
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
 export const initDB = async (config = {}) => {
   if (db) return db;
@@ -14,7 +18,11 @@ export const initDB = async (config = {}) => {
   } = config;
 
   db = await mysql.createConnection({ host, user, password, database });
+<<<<<<< HEAD
   console.log(" MySQL Connected");
+=======
+  console.log("✅ MySQL Connected");
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
   // ------------------ TABLES ------------------
   await db.execute(`
@@ -59,7 +67,11 @@ export const initDB = async (config = {}) => {
     )
   `);
 
+<<<<<<< HEAD
   console.log(" Tables ready");
+=======
+  console.log("✅ Tables ready");
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   return db;
 };
 

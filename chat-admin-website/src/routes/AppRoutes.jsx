@@ -56,7 +56,11 @@ const AppRoutes = () => {
 
       {/* Admin routes */}
       <Route
+<<<<<<< HEAD
         path="/admin-dashboard"
+=======
+        path="/admin-Dashboard"
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         element={
           <ProtectedRoute allowedRoles={["admin"]}>
             <SideBar>

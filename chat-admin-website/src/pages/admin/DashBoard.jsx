@@ -1,5 +1,9 @@
 import React, { useState } from "react";
+<<<<<<< HEAD
 // import AdminChatbotModule from "./AdminChatbotModule";
+=======
+import AdminChatbotModule from "./AdminChatbotModule";
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
 const Dashboard = () => {
   const [expandedItem, setExpandedItem] = useState("item1");
@@ -11,9 +15,15 @@ const Dashboard = () => {
   return (
     <>
       {/* Chatbot Admin Module Section */}
+<<<<<<< HEAD
       {/* <div className="p-6 bg-white shadow-md rounded-lg mb-6">
         <AdminChatbotModule />
       </div> */}
+=======
+      <div className="p-6 bg-white shadow-md rounded-lg mb-6">
+        <AdminChatbotModule />
+      </div>
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       <div className="flex justify-center">
         <div className="flex flex-col md:flex-row w-3/4 h-screen p-4">

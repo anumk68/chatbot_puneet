@@ -4,7 +4,11 @@
   "description": "",
   "main": "server.js",
   "scripts": {
+<<<<<<< HEAD
     "dev": "nodemon server.js",
+=======
+   "dev": "nodemon server.js",
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     "start": "node server.js"
   },
   "type": "module",
@@ -18,8 +22,12 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.15.3",
+<<<<<<< HEAD
     "nodemailer": "^7.0.10",
     "nodemon": "^3.1.10",
     "sequelize": "^6.37.7"
+=======
+    "nodemon": "^3.1.10"
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   }
 }

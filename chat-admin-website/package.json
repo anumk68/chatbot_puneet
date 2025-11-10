@@ -24,7 +24,10 @@
     "dotenv": "^17.2.3",
     "emoji-picker-react": "^4.13.3",
     "framer-motion": "^12.23.12",
+<<<<<<< HEAD
     "jwt-decode": "^4.0.0",
+=======
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     "laravel-echo": "^2.2.4",
     "lucide-react": "^0.539.0",
     "pusher-js": "^8.4.0",

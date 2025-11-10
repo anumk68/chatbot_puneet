@@ -2,13 +2,21 @@ import React, { useState, useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import axios from "axios";
 
+<<<<<<< HEAD
 const Customization = ({ chatbotId }) => {
+=======
+const Customization = () => {
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   const [theme, setTheme] = useState("light");
   const [align, setAlign] = useState("Right");
   const [sideSpacing, setSideSpacing] = useState(0);
   const [bottomSpacing, setBottomSpacing] = useState(0);
   const [visibility, setVisibility] = useState("always");
   const [loading, setLoading] = useState(false);
+<<<<<<< HEAD
+=======
+  const [chatbotId, setChatbotId] = useState(null);
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
   const [colors, setColors] = useState({
     primary_color: "#0088cc",
@@ -19,6 +27,7 @@ const Customization = ({ chatbotId }) => {
     secondary_color: "#ffffff",
   });
 
+<<<<<<< HEAD
   // Fetch current theme + colors from backend
   useEffect(() => {
     if (!chatbotId) return;
@@ -63,6 +72,70 @@ const Customization = ({ chatbotId }) => {
     try {
       const response = await axios.post(
         `http://localhost:6001/${chatbotId}/chatbox/color/update`,
+=======
+  // Fetch chatbot ID dynamically
+  useEffect(() => {
+    const fetchChatbotId = async () => {
+      try {
+        const res = await axios.get("https://digirush.chat/api/get-websites");
+        const currentDomain = window.location.origin;
+
+        const matchedBot = res.data.data.find(
+          (bot) => bot.website_url === currentDomain && bot.status === "active"
+        );
+
+        if (matchedBot) {
+          setChatbotId(matchedBot.chatbot_id);
+          console.log("BASE_URL Chatbot found:", matchedBot.chatbot_id);
+          fetchCurrentTheme(matchedBot.chatbot_id);
+        } else {
+          console.error(" No matching chatbot found for:", currentDomain);
+        }
+      } catch (error) {
+        console.error("Error fetching chatbot ID:", error);
+      }
+    };
+    fetchChatbotId();
+  }, []);
+
+  // Fetch current theme + colors from backend
+  const fetchCurrentTheme = async (chatbot_id) => {
+    try {
+      const res = await axios.get(`https://digirush.chat/api/${chatbot_id}/chatbox/color`);
+      if (res.data.success && Array.isArray(res.data.data)) {
+        const botData = res.data.data.find(
+          (item) => item.chatbot_id === chatbot_id
+        );
+
+        if (botData) {
+          const { primary_color, secondary_color, theme: savedTheme } = botData;
+
+          const detectedTheme = savedTheme
+            ? savedTheme
+            : primary_color === "#000000"
+            ? "dark"
+            : "light";
+
+          setColors({ primary_color, secondary_color });
+          setOriginalColors({ primary_color, secondary_color });
+          setTheme(detectedTheme);
+
+          console.log("Theme loaded from backend:", detectedTheme);
+        }
+      }
+    } catch (err) {
+      console.error(" Error fetching theme:", err);
+    }
+  };
+
+  // Save to backend (theme + colors)
+  const updateChatboxColors = async (primary, secondary, mode) => {
+    if (!chatbotId) return alert("Chatbot ID missing in URL");
+    setLoading(true);
+    try {
+      const response = await axios.post(
+        `https://digirush.chat/api/${chatbotId}/chatbox/color/update`,
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         {
           chatbot_id: chatbotId,
           primary_color: primary,
@@ -72,16 +145,25 @@ const Customization = ({ chatbotId }) => {
       );
 
       if (response.data.success) {
+<<<<<<< HEAD
         setOriginalColors({
           primary_color: primary,
           secondary_color: secondary,
         });
         alert("Theme and colors saved successfully!");
+=======
+        setOriginalColors({ primary_color: primary, secondary_color: secondary });
+        alert("BASE_URL Theme and colors saved successfully!");
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       } else {
         alert("Failed to save colors: " + (response.data.message || ""));
       }
     } catch (error) {
+<<<<<<< HEAD
       console.error("Error updating colors:", error);
+=======
+      console.error(" Error updating colors:", error);
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       alert("Failed to save colors. Try again.");
     } finally {
       setLoading(false);
@@ -137,6 +219,10 @@ const Customization = ({ chatbotId }) => {
           <div>
             <p className="text-sm font-medium mb-2">Theme and colors</p>
             <div className="flex gap-4">
+<<<<<<< HEAD
+=======
+              {/* Light Mode */}
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
               <button
                 className={`border rounded-lg px-4 py-2 transition ${
                   theme === "light"
@@ -147,6 +233,11 @@ const Customization = ({ chatbotId }) => {
               >
                 ☀️ Light
               </button>
+<<<<<<< HEAD
+=======
+
+              {/* Dark Mode */}
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
               <button
                 className={`border rounded-lg px-4 py-2 transition ${
                   theme === "dark"

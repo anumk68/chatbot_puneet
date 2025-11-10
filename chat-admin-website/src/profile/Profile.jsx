@@ -1,11 +1,16 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+<<<<<<< HEAD
 import { logoutUser } from "../redux/auth/authSlice"; // make sure path is correct
+=======
+import { logout } from "../redux/auth/authSlice"; // adjust path if needed
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 import { useNavigate } from "react-router-dom";
 
 const Profile = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+<<<<<<< HEAD
   const { user, status } = useSelector((state) => state.auth);
 
   // Logout function
@@ -16,11 +21,23 @@ const Profile = () => {
     } catch (err) {
       console.error("Logout failed:", err);
     }
+=======
+  const user = useSelector((state) => state.auth.user);
+
+  // Logout function
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login"); // Redirect to login page
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   };
 
   // Redirect to reset password page
   const handleResetPassword = () => {
+<<<<<<< HEAD
     navigate("/reset-password"); // make sure this route exists
+=======
+    navigate("/reset-password"); // Make sure route exists in your app
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   };
 
   // Get first letter of user name or role
@@ -70,6 +87,7 @@ const Profile = () => {
 
       {/* Actions */}
       <ul className="text-sm text-gray-800 space-y-2">
+<<<<<<< HEAD
         <li>
           <button
             onClick={handleResetPassword}
@@ -78,13 +96,21 @@ const Profile = () => {
             Reset Password
           </button>
         </li>
+=======
+        <li></li>
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         <li>
           <button
             onClick={handleLogout}
             className="text-left w-full hover:text-red-500 cursor-pointer"
+<<<<<<< HEAD
             disabled={status === "loading"} // prevent multiple clicks
           >
             {status === "loading" ? "Logging out..." : "Log out"}
+=======
+          >
+            Log out
+>>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
           </button>
         </li>
       </ul>
