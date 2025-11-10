@@ -1,11 +1,7 @@
 import mysql from "mysql2/promise";
 import dotenv from "dotenv";
 
-<<<<<<< HEAD
 dotenv.config();
-=======
-dotenv.config(); 
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
 let db;
 

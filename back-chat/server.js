@@ -4,13 +4,10 @@ dotenv.config(); // Load before anything!
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
-<<<<<<< HEAD
 import "./config/db.js";
 import formRoutes from "./routes/formRoutes.js";
-// import chatBoxColorRoutes from "./routes/chatBoxColor.js";
-import prechatRoutes from "./routes/preChatFormRoutes.js";
-import customerMessageRoutes from "./routes/customerMessageRoutes.js";
-
+import preChatFormRoutes from "./routes/preChatFormRoutes.js";
+import chatBoxColorRoutes from "./routes/chatBoxColorRoutes.js";
 
 const app = express();
 app.use(
@@ -25,24 +22,9 @@ app.use(express.json());
 app.use("/auth/api", formRoutes);
 
 app.use("/api/auth", authRoutes);
-app.use("/api", prechatRoutes);
+app.use("/api/prechat", preChatFormRoutes);
 
-app.use("", customerMessageRoutes);
-
-
-
-
-// app.use("/api", chatBoxColorRoutes);
-=======
-import mysql from "mysql2/promise";
-import "./config/db.js";
-
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-app.use("/api/auth", authRoutes);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
+app.use("/api", chatBoxColorRoutes);
 
 app.listen(process.env.PORT, () =>
   console.log(` Server running at http://localhost:${process.env.PORT}`)

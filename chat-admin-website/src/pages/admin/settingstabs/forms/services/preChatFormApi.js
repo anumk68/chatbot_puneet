@@ -1,3 +1,4 @@
+// services/preChatFormApi.js
 import axios from "axios";
 
 const BASE_URL = "http://localhost:6001/auth/api"; // backend URL
@@ -12,10 +13,10 @@ export const toggleFormStatus = async (chatbotId, status) => {
         status: status ? "enabled" : "disabled",
       }
     );
-    return { success: res.data.success, status: res.data.status };
+    return res.data;
   } catch (err) {
     console.error("toggleFormStatus error:", err);
-    return { success: false, status: null, message: "Server error" };
+    return { success: false, message: "Server error" };
   }
 };
 
@@ -24,8 +25,8 @@ export const saveFormFields = async (chatbotId, formData) => {
   try {
     const fields = [...formData.defaultFields, ...formData.extraFields].map(
       (f, i) => ({
-        type: f.type || "text",
-        label: f.label?.trim() || `Field ${i + 1}`,
+        type: f.type || "text", // fallback type
+        label: f.label?.trim() || `Field ${i + 1}`, // fallback label
         placeholder: f.placeholder || "",
         required: !!f.required,
         options: f.options || [],
@@ -40,7 +41,10 @@ export const saveFormFields = async (chatbotId, formData) => {
       fields,
     };
 
-    const res = await axios.post(`${BASE_URL}/${chatbotId}/form-fields`, payload);
+    const res = await axios.post(
+      `${BASE_URL}/${chatbotId}/form-fields`,
+      payload
+    );
     return res.data;
   } catch (err) {
     console.error("saveFormFields error:", err);
@@ -51,6 +55,7 @@ export const saveFormFields = async (chatbotId, formData) => {
 // Delete a field
 export const deleteField = async (chatbotId, fieldId) => {
   try {
+    // Backend me delete ke liye API bana lo ya yahan bhi handle karo
     const res = await axios.delete(`${BASE_URL}/${chatbotId}/field/${fieldId}`);
     return res.data;
   } catch (err) {

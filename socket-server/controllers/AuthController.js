@@ -3,11 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 class AuthController {
-<<<<<<< HEAD
   //  REGISTER
-=======
-  // ✅ REGISTER
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async register(req, res) {
     try {
       const db = getDB();
@@ -27,11 +23,7 @@ class AuthController {
     }
   }
 
-<<<<<<< HEAD
   //  LOGIN
-=======
-  // ✅ LOGIN
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async login(req, res) {
     try {
       const db = getDB();
@@ -47,12 +39,7 @@ class AuthController {
       const user = rows[0];
 
       const ok = await bcrypt.compare(password, user.password);
-<<<<<<< HEAD
       if (!ok) return res.json({ success: false, message: "Invalid password" });
-=======
-      if (!ok)
-        return res.json({ success: false, message: "Invalid password" });
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       const token = jwt.sign(
         { id: user.id, email: user.email },
@@ -72,11 +59,7 @@ class AuthController {
     }
   }
 
-<<<<<<< HEAD
   //  LOGOUT
-=======
-  // ✅ LOGOUT
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async logout(req, res) {
     try {
       res.json({ success: true, message: "Logged out" });
@@ -85,26 +68,16 @@ class AuthController {
     }
   }
 
-<<<<<<< HEAD
   //  GET USER USING TOKEN
-=======
-  // ✅ GET USER USING TOKEN
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async getUser(req, res) {
     try {
       const db = getDB();
       const userId = req.user.id;
 
-<<<<<<< HEAD
       const [rows] = await db.query(
         `SELECT id, name, email, role, status FROM users WHERE id = ?`,
         [userId]
       );
-=======
-      const [rows] = await db.query(`SELECT id, name, email, role, status FROM users WHERE id = ?`, [
-        userId,
-      ]);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       res.json({ success: true, user: rows[0] });
     } catch (err) {
@@ -113,11 +86,7 @@ class AuthController {
     }
   }
 
-<<<<<<< HEAD
   //  GET USER BY ID
-=======
-  // ✅ GET USER BY ID
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async getUserById(req, res) {
     try {
       const db = getDB();
@@ -135,11 +104,7 @@ class AuthController {
     }
   }
 
-<<<<<<< HEAD
   //  UPDATE ONLINE/OFFLINE
-=======
-  // ✅ UPDATE ONLINE/OFFLINE
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   static async updateStatus(req, res) {
     try {
       const db = getDB();

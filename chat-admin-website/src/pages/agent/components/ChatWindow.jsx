@@ -34,7 +34,6 @@ const ChatWindow = ({
 
     const conversationId = activeConversation.id;
 
-<<<<<<< HEAD
     //  Join room
     socket.emit("join_conversation", conversationId);
 
@@ -42,15 +41,6 @@ const ChatWindow = ({
     fetchMessages(conversationId);
 
     //  Handle incoming messages (prevent duplicates)
-=======
-    // ✅ Join room
-    socket.emit("join_conversation", conversationId);
-
-    // ✅ Load initial messages
-    fetchMessages(conversationId);
-
-    // ✅ Handle incoming messages (prevent duplicates)
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     const handleNewMessage = (msg) => {
       if (msg.conversation_id !== conversationId) return;
       setMessages((prev) => {
@@ -60,23 +50,15 @@ const ChatWindow = ({
             m.temp_id === msg.temp_id ||
             (m.message === msg.message &&
               m.sender_id === msg.sender_id &&
-<<<<<<< HEAD
               Math.abs(new Date(m.created_at) - new Date(msg.created_at)) <
                 1000)
-=======
-              Math.abs(new Date(m.created_at) - new Date(msg.created_at)) < 1000)
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         );
         if (exists) return prev;
         return [...prev, msg];
       });
     };
 
-<<<<<<< HEAD
     //  Reset listeners cleanly
-=======
-    // ✅ Reset listeners cleanly
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     socket.off("new_message", handleNewMessage);
     socket.on("new_message", handleNewMessage);
 
@@ -152,13 +134,9 @@ const ChatWindow = ({
 
           return (
             <div
-<<<<<<< HEAD
               key={`${msg.id || msg.temp_id || index}-${
                 msg.created_at
               }-${index}`}
-=======
-              key={`${msg.id || msg.temp_id || index}-${msg.created_at}-${index}`}
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
               className={`flex ${isAgent ? "justify-end" : "justify-start"}`}
             >
               <div
@@ -197,7 +175,3 @@ const ChatWindow = ({
 };
 
 export default ChatWindow;
-<<<<<<< HEAD
-=======
-
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93

@@ -1,5 +1,5 @@
 // models/form.js
-import db  from "../config/db.js";
+import { db } from "../config/db.js";
 
 const FormModel = {
   // Get form by chatbot_id

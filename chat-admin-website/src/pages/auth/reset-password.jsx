@@ -14,11 +14,8 @@ const ResetPassword = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-<<<<<<< HEAD
   const API_URL = "http://localhost:6001/api/auth";
 
-=======
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   useEffect(() => {
     if (!token || !email) {
       setError("Invalid or expired reset link.");
@@ -37,11 +34,7 @@ const ResetPassword = () => {
 
     try {
       setLoading(true);
-<<<<<<< HEAD
       const res = await axios.post(`${API_URL}/reset-password`, {
-=======
-      const res = await axios.post("https://digirush.chat/api/reset-password", {
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         email,
         token,
         password,

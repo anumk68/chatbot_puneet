@@ -2,7 +2,7 @@ import express from "express";
 import {
   getChatboxColor,
   chatBoxColorUpdate,
-} from "../controllers/chatBoxController.js";
+} from "../controllers/chatBoxColorController.js";
 
 const router = express.Router();
 

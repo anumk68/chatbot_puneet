@@ -18,17 +18,10 @@ import customerRoutes from "./routes/customers.js";
 
 dotenv.config();
 
-<<<<<<< HEAD
 /*  FIRST create app */
 const app = express();
 
 /*  THEN middleware */
-=======
-/* ✅ FIRST create app */
-const app = express();
-
-/* ✅ THEN middleware */
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 app.use(express.json());
 app.use(
   cors({
@@ -37,11 +30,7 @@ app.use(
   })
 );
 
-<<<<<<< HEAD
 /*  THEN mount routes */
-=======
-/* ✅ THEN mount routes */
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 app.use("/api", authRoutes);
 app.use("/api", websiteRoutes);
 app.use("/api", prechatRoutes);
@@ -51,11 +40,7 @@ app.use("/api", customerRoutes);
 app.use("/api/:chatbotId", chatboxRoutes);
 app.use("/api/:chatbotId", conversationsRoutes);
 
-<<<<<<< HEAD
 /*  AFTER app setup, create server + socket */
-=======
-/* ✅ AFTER app setup, create server + socket */
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
@@ -74,16 +59,12 @@ const connectedCustomers = new Map();
   /* ======================================================
      Helper: send updated online customers list (single shared)
   ====================================================== */
-<<<<<<< HEAD
   async function sendUpdatedOnlineCustomers(
     io,
     db,
     targetSocket = null,
     chatbot_id = null
   ) {
-=======
-  async function sendUpdatedOnlineCustomers(io, db, targetSocket = null, chatbot_id = null) {
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     try {
       let query =
         "SELECT chatbot_id, temp_user_id, name, email, status, updated_at FROM online_customers WHERE status='online'";
@@ -105,7 +86,6 @@ const connectedCustomers = new Map();
   /* ---------------- ROUTES ---------------- */
   // pass the helper into the router so routes can reuse same emitter
   app.use(
-<<<<<<< HEAD
     "/api/conversations",
     createConversationsRouter(
       db,
@@ -113,10 +93,6 @@ const connectedCustomers = new Map();
       connectedAgents,
       sendUpdatedOnlineCustomers
     )
-=======
-    "/api/conversations", 
-    createConversationsRouter(db, io, connectedAgents, sendUpdatedOnlineCustomers)
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   );
   app.use("/api/messages", createMessagesRouter(db, io));
   app.use("/api/socket-notify", createSocketNotifyRouter(io));
@@ -141,7 +117,6 @@ const connectedCustomers = new Map();
       console.log(` Agent ${agent_id} offline`);
     });
     socket.on("join_conversation", (conversationId) => {
-<<<<<<< HEAD
       socket.join(`conversation_${conversationId}`);
       console.log(` Joined room conversation_${conversationId}`);
     });
@@ -150,16 +125,6 @@ const connectedCustomers = new Map();
       socket.leave(`conversation_${conversationId}`);
       console.log(`🚪 Left room conversation_${conversationId}`);
     });
-=======
-    socket.join(`conversation_${conversationId}`);
-    console.log(` Joined room conversation_${conversationId}`);
-  });
-
-  socket.on("leave_conversation", (conversationId) => {
-    socket.leave(`conversation_${conversationId}`);
-    console.log(`🚪 Left room conversation_${conversationId}`);
-  });
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
     // 👥 Customer joins chatbot or comes online
     const handleJoin = async (data) => {
@@ -167,14 +132,10 @@ const connectedCustomers = new Map();
       if (!chatbot_id || !temp_user_id) return;
 
       socket.join(chatbot_id);
-<<<<<<< HEAD
       connectedCustomers.set(String(temp_user_id), {
         socketId: socket.id,
         chatbot_id,
       });
-=======
-      connectedCustomers.set(String(temp_user_id), { socketId: socket.id, chatbot_id });
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       try {
         // Upsert online_customers (idempotent)
@@ -218,7 +179,6 @@ const connectedCustomers = new Map();
 
     // 🚪 Customer goes offline (tab closed)
     socket.on("customer_offline", async (data) => {
-<<<<<<< HEAD
       await markCustomerOffline(
         data,
         db,
@@ -226,9 +186,6 @@ const connectedCustomers = new Map();
         connectedCustomers,
         sendUpdatedOnlineCustomers
       );
-=======
-      await markCustomerOffline(data, db, io, connectedCustomers, sendUpdatedOnlineCustomers);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     });
 
     // 🟥 Customer manually closes chat (via close button)
@@ -266,7 +223,6 @@ const connectedCustomers = new Map();
     // 🎯 Assign customer to agent (socket-based assign)
     socket.on("assign_customer_to_agent", async (data) => {
       try {
-<<<<<<< HEAD
         const {
           agent_id,
           chatbot_id,
@@ -274,9 +230,6 @@ const connectedCustomers = new Map();
           customer_name,
           customer_email,
         } = data || {};
-=======
-        const { agent_id, chatbot_id, temp_user_id, customer_name, customer_email } = data || {};
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
         if (!agent_id || !chatbot_id || !temp_user_id) return;
 
         console.log(` Assigned customer ${temp_user_id} to agent ${agent_id}`);
@@ -288,13 +241,9 @@ const connectedCustomers = new Map();
             temp_user_id,
             name: customer_name,
             email: customer_email,
-<<<<<<< HEAD
             message: `🎯 New customer assigned: ${
               customer_name || temp_user_id
             }`,
-=======
-            message: `🎯 New customer assigned: ${customer_name || temp_user_id}`,
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
           });
         }
 
@@ -344,12 +293,8 @@ const connectedCustomers = new Map();
         const customerInfo = connectedCustomers.get(String(user_one));
 
         if (agentSocketId) io.to(agentSocketId).emit("new_message", data);
-<<<<<<< HEAD
         if (customerInfo)
           io.to(customerInfo.socketId).emit("new_message", data);
-=======
-        if (customerInfo) io.to(customerInfo.socketId).emit("new_message", data);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
         await db.query(
           `UPDATE conversations SET last_message=?, updated_at=NOW() WHERE id=?`,
@@ -390,19 +335,14 @@ const connectedCustomers = new Map();
   });
 
   const PORT = process.env.PORT || 6001;
-<<<<<<< HEAD
   httpServer.listen(PORT, () =>
     console.log(`🚀 Server running on port ${PORT}`)
   );
-=======
-  httpServer.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 })();
 
 /* ----------------------------------------------------------
    🧰 Helper Functions (server-scoped)
 ---------------------------------------------------------- */
-<<<<<<< HEAD
 async function markCustomerOffline(
   data,
   db,
@@ -410,9 +350,6 @@ async function markCustomerOffline(
   connectedCustomers,
   sendUpdatedOnlineCustomers
 ) {
-=======
-async function markCustomerOffline(data, db, io, connectedCustomers, sendUpdatedOnlineCustomers) {
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   try {
     const { chatbot_id, temp_user_id } = data || {};
     if (!chatbot_id || !temp_user_id) return;
@@ -426,15 +363,11 @@ async function markCustomerOffline(data, db, io, connectedCustomers, sendUpdated
       [chatbot_id, temp_user_id]
     );
 
-<<<<<<< HEAD
     io.emit("customer_status_update", {
       chatbot_id,
       temp_user_id,
       status: "offline",
     });
-=======
-    io.emit("customer_status_update", { chatbot_id, temp_user_id, status: "offline" });
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     connectedCustomers.delete(String(temp_user_id));
     if (typeof sendUpdatedOnlineCustomers === "function") {
       await sendUpdatedOnlineCustomers(io, db, null, chatbot_id);

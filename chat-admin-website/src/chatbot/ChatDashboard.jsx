@@ -1,25 +1,9 @@
 import { useEffect, useState, useRef } from "react";
-<<<<<<< HEAD
-=======
 import echo from "../utilities/echo.js";
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 import ChatHeader from "./ChatHeader";
 import MessageList from "./MessageList";
 import MessageInput from "./MessageInput";
 import Form from "./Form";
-<<<<<<< HEAD
-import AutoBotReplies from "./AutoBotReplies";
-import { useSelector } from "react-redux";
-import axios from "axios";
-
-const ChatDashboard = ({ onClose, customer: initialCustomer, chatbotId: propChatbotId }) => {
-  const admin = useSelector((state) => state.auth.user);
-  const chatbotId = propChatbotId || admin?.chatbot_id;
-
-  const [messages, setMessages] = useState([]);
-  const [showForm, setShowForm] = useState(true);
-  const [customer, setCustomer] = useState(initialCustomer || null);
-=======
 import axios from "axios";
 import AutoBotReplies from "./AutoBotReplies";
 import socket from "../utilities/socket"; //  Socket import fixed
@@ -29,15 +13,10 @@ const ChatDashboard = ({ onClose }) => {
   const [showForm, setShowForm] = useState(true);
   const [customer, setCustomer] = useState(null);
   const [chatbotId, setChatbotId] = useState(null);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   const [conversationId, setConversationId] = useState(null);
   const [triggerBot, setTriggerBot] = useState(false);
   const [loading, setLoading] = useState(true);
   const [formStatus, setFormStatus] = useState("enabled");
-<<<<<<< HEAD
-  const bottomRef = useRef(null);
-
-=======
   const [customerStatus, setCustomerStatus] = useState("offline");
   const [lastSeen, setLastSeen] = useState(null);
   const [themeColors, setThemeColors] = useState({
@@ -54,36 +33,18 @@ const ChatDashboard = ({ onClose }) => {
   /* -------------------------------
      🔹 Auto-scroll on message update
   --------------------------------*/
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "auto" });
   }, [messages]);
 
-<<<<<<< HEAD
-=======
   /* ---------------------------------------
      🔹 Restore previous chat if exists
   ---------------------------------------*/
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   useEffect(() => {
     const savedCustomer = localStorage.getItem("chat_customer");
     const savedMessages = localStorage.getItem("chat_messages");
     const savedConversation = localStorage.getItem("chat_conversation_id");
 
-<<<<<<< HEAD
-    if (savedCustomer) {
-      const parsed = JSON.parse(savedCustomer);
-      setCustomer(parsed);
-      setShowForm(!savedConversation);
-    }
-
-    if (savedMessages) setMessages(JSON.parse(savedMessages));
-    if (savedConversation) setConversationId(savedConversation);
-  }, []);
-
-  useEffect(() => {
-    const fetchFormStatus = async () => {
-=======
     // 🆕 Step 1: Check if this is an assigned chat (from agent dashboard)
     const assignedChat = localStorage.getItem("assigned_chat");
     if (assignedChat) {
@@ -185,30 +146,12 @@ const ChatDashboard = ({ onClose }) => {
   ---------------------------------------*/
   useEffect(() => {
     const checkFormStatus = async () => {
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       if (!chatbotId || customer) {
         setLoading(false);
         return;
       }
 
       try {
-<<<<<<< HEAD
-        const res = await axios.get(`http://localhost:6001/api/prechat/form/${chatbotId}`);
-
-        if (res.data.success && res.data.form) {
-          const form = res.data.form;
-          setFormStatus(form.status);
-
-          if (form.status === "enabled") {
-            setShowForm(true);
-          } else {
-            const tempUser = { chatbot_id: chatbotId, temp_user_id: "temp_" + Date.now() };
-            localStorage.setItem("chat_customer", JSON.stringify(tempUser));
-            setCustomer(tempUser);
-            setShowForm(false);
-          }
-        } else {
-=======
         const res = await axios.get("https://digirush.chat/api/form-status", {
           params: { chatbot_id: chatbotId },
         });
@@ -222,33 +165,17 @@ const ChatDashboard = ({ onClose }) => {
         setFormStatus(status);
 
         if (status === "disabled") {
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
           const tempUser = { chatbot_id: chatbotId, temp_user_id: "temp_" + Date.now() };
           localStorage.setItem("chat_customer", JSON.stringify(tempUser));
           setCustomer(tempUser);
           setShowForm(false);
         }
       } catch (err) {
-<<<<<<< HEAD
-        console.error("Error fetching pre-chat form:", err);
-        setShowForm(true);
-=======
         console.error(" Error fetching form status:", err);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       } finally {
         setLoading(false);
       }
     };
-<<<<<<< HEAD
-
-    fetchFormStatus();
-  }, [chatbotId, customer]);
-
-  const handleSendMessage = async (textOrObj) => {
-    const text = typeof textOrObj === "string" ? textOrObj : textOrObj.message;
-
-    if (!chatbotId || !customer) return;
-=======
     checkFormStatus();
   }, [chatbotId, customer]);
 
@@ -274,17 +201,12 @@ const ChatDashboard = ({ onClose }) => {
   const handleSendMessage = async (textOrObj) => {
     const text = typeof textOrObj === "string" ? textOrObj : textOrObj.message;
     if (!chatbotId || !customer) return console.error("Missing chatbot or customer info");
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
     const newMessage = {
       message: text,
       sender: "user",
       created_at: new Date().toISOString(),
-<<<<<<< HEAD
-      conversationId: conversationId || null
-=======
       conversationId: conversationId || null,
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     };
 
     setMessages((prev) => {
@@ -297,20 +219,6 @@ const ChatDashboard = ({ onClose }) => {
       const payload = {
         chatbot_id: chatbotId,
         message: text,
-<<<<<<< HEAD
-        temp_user_id: customer.temp_user_id
-      };
-
-      if (conversationId) payload.conversation_id = conversationId;
-
-      const res = await fetch("http://localhost:6001/customer-message/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-
-      const data = await res.json();
-=======
         temp_user_id: customer?.temp_user_id || "temp_" + Date.now(),
       };
       if (conversationId) payload.conversation_id = conversationId;
@@ -323,32 +231,12 @@ const ChatDashboard = ({ onClose }) => {
 
       const data = await res.json();
       console.log("📨 Message response:", data);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       if (data?.conversation?.id) {
         setConversationId(data.conversation.id);
         localStorage.setItem("chat_conversation_id", data.conversation.id);
       }
 
-<<<<<<< HEAD
-      if (!conversationId) setTriggerBot(true);
-    } catch (err) {
-      console.error("Message send error:", err);
-    }
-  };
-
-  const handleFormSubmit = (data) => {
-    const updatedCustomer = {
-      ...data,
-      temp_user_id: data?.temp_user_id || "temp_" + Date.now()
-    };
-
-    setCustomer(updatedCustomer);
-    setShowForm(false);
-
-    localStorage.setItem("chat_customer", JSON.stringify(updatedCustomer));
-
-=======
       if (!conversationId && !localStorage.getItem("chat_conversation_id")) {
         setTriggerBot(true);
       }
@@ -376,19 +264,10 @@ const ChatDashboard = ({ onClose }) => {
       email: updatedCustomer.email,
     });
 
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     setMessages([
       {
         message: "Welcome! How can I help you today?",
         sender: "bot",
-<<<<<<< HEAD
-        created_at: new Date().toISOString()
-      }
-    ]);
-  };
-
-  const handleBack = () => {
-=======
         created_at: new Date().toISOString(),
       },
     ]);
@@ -453,27 +332,12 @@ const ChatDashboard = ({ onClose }) => {
     setCustomer(null);
     setConversationId(null);
     setTriggerBot(false);
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
     localStorage.removeItem("chat_customer");
     localStorage.removeItem("chat_messages");
     localStorage.removeItem("chat_conversation_id");
 
-<<<<<<< HEAD
-    setCustomer(null);
-    setMessages([]);
-    setConversationId(null);
-    setTriggerBot(false);
-
-    setShowForm(true);
-  };
-
-  const handleCloseChat = () => {
-    handleBack();
-    onClose?.();
-=======
     // 🆕 Clear assigned chat on back
     localStorage.removeItem("assigned_chat");
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
   };
 
   if (loading)
@@ -483,14 +347,6 @@ const ChatDashboard = ({ onClose }) => {
       </div>
     );
 
-<<<<<<< HEAD
-  return (
-    <div className="h-full rounded-[20px] shadow-2xl overflow-hidden flex flex-col bg-white text-black">
-      
-      <ChatHeader
-        onClose={handleCloseChat}
-        onBack={showForm ? null : handleBack}
-=======
   const isDark = themeColors.theme === "dark";
 
   return (
@@ -512,17 +368,10 @@ const ChatDashboard = ({ onClose }) => {
         theme={isDark ? "dark" : "light"}
         customerStatus={customerStatus}
         lastSeen={lastSeen}
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
       />
 
       <div className="flex-1 overflow-y-auto">
         {showForm ? (
-<<<<<<< HEAD
-          <Form onChatStart={handleFormSubmit} chatbotId={chatbotId} />
-        ) : (
-          <>
-            <MessageList messages={messages} />
-=======
           <Form
             onSubmit={handleFormSubmit}
             chatbotId={chatbotId}
@@ -531,19 +380,14 @@ const ChatDashboard = ({ onClose }) => {
         ) : (
           <>
             <MessageList messages={messages} theme={isDark ? "dark" : "light"} />
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
             <div ref={bottomRef} />
           </>
         )}
       </div>
 
-<<<<<<< HEAD
-      {!showForm && <MessageInput onSend={handleSendMessage} />}
-=======
       {!showForm && (
         <MessageInput onSend={handleSendMessage} theme={isDark ? "dark" : "light"} />
       )}
->>>>>>> 329ce0e6b3e75704cf34199b59365749b974fc93
 
       {!conversationId && (
         <AutoBotReplies

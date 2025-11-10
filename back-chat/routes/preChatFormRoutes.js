@@ -1,10 +1,18 @@
 import express from "express";
-import { getPreChatForm, togglePreChatStatus, savePreChatForm } from "../controllers/prechatFormController.js";
+import {
+  getPreChatStatus,
+  togglePreChatStatus,
+  savePreChatForm,
+} from "../controllers/preChatFormController.js";
 
 const router = express.Router();
+// GET prechat form status
+router.get("/prechat/form/status/:chatbotId", getPreChatStatus);
 
-router.get("/prechat/form/:chatbotId", getPreChatForm);
-router.post("/prechat/form/:chatbotId/save", savePreChatForm);
-router.post("/prechat/form/:chatbotId/status", togglePreChatStatus);
+// Toggle enable/disable
+router.post("/prechat/form/status/:chatbotId", togglePreChatStatus);
+
+// Save form
+router.post("/prechat/form/save/:chatbotId", savePreChatForm);
 
 export default router;

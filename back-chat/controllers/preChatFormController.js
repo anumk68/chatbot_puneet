@@ -1,58 +1,75 @@
 // controllers/prechatFormController.js
-import FormModel from "../models/Form.js";
+import db from "../config/db.js";
 
-// GET /api/prechat/form/:chatbotId
-export const getPreChatForm = async (req, res) => {
+export const getPreChatStatus = async (req, res) => {
   const { chatbotId } = req.params;
-  try {
-    const form = await FormModel.getFormByChatbotId(chatbotId);
-    if (!form) return res.status(404).json({ success: false, message: "Chatbot not found" });
 
-    res.json({
-      success: true,
-      form: {
-        info: form.info,
-        button_text: form.button_text,
-        status: form.status === 1 || form.status === "enabled",
-        fields: form.fields || [],
-      },
-    });
+  if (!chatbotId)
+    return res
+      .status(400)
+      .json({ success: false, message: "chatbotId required" });
+
+  try {
+    const [rows] = await db.query(
+      "SELECT chatbot_id, enabled FROM prechat_forms WHERE chatbot_id = ? LIMIT 1",
+      [chatbotId]
+    );
+
+    if (rows.length === 0)
+      return res
+        .status(404)
+        .json({ success: false, message: "Chatbot not found" });
+
+    res.json({ success: true, enabled: rows[0].enabled === 1 });
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// POST /api/prechat/form/:chatbotId/save
+// Toggle enable/disable
+export const togglePreChatStatus = async (req, res) => {
+  const { chatbot_id } = req.params;
+  const { status } = req.body; // true/false
+
+  try {
+    const [result] = await db.query(
+      "UPDATE prechat_forms SET enabled = ? WHERE chatbot_id = ?",
+      [status, chatbot_id]
+    );
+
+    if (result.affectedRows === 0)
+      return res
+        .status(404)
+        .json({ success: false, message: "Chatbot not found" });
+    res.json({
+      success: true,
+      message: `Prechat form ${status ? "enabled" : "disabled"}`,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Database error" });
+  }
+};
+
+// Save prechat form info
 export const savePreChatForm = async (req, res) => {
-  const { chatbotId } = req.params;
+  const { chatbot_id } = req.params;
   const { info, button_text, fields } = req.body;
 
   try {
-    const result = await FormModel.saveForm({
-      chatbot_id: chatbotId,
-      info,
-      button_text,
-      fields,
-    });
+    const [result] = await db.query(
+      "UPDATE prechat_forms SET info = ?, button_text = ?, fields = ? WHERE chatbot_id = ?",
+      [info, button_text, JSON.stringify(fields || []), chatbot_id]
+    );
 
-    res.json(result);
+    if (result.affectedRows === 0)
+      return res
+        .status(404)
+        .json({ success: false, message: "Chatbot not found" });
+    res.json({ success: true, message: "Prechat form saved successfully" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: "Server error" });
-  }
-};
-
-// POST /api/prechat/form/:chatbotId/status
-export const togglePreChatStatus = async (req, res) => {
-  const { chatbotId } = req.params;
-  const { status } = req.body; // true / false
-
-  try {
-    const result = await FormModel.updateFormStatus(chatbotId, status ? 1 : 0);
-    res.json({ success: true, message: `Form ${status ? "enabled" : "disabled"}` });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error" });
+    res.status(500).json({ success: false, message: "Database error" });
   }
 };
