@@ -49,6 +49,7 @@ const AgentChats = () => {
 
     s.on("online_customers_list", (data) => setOnlineCustomers(data || []));
     s.emit("get_online_customers");
+    console.log("onlinecustomers",onlineCustomers)
 
     return () => s.disconnect();
   }, [user?.id]);
